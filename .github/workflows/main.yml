@@ -1,0 +1,41 @@
+name: Get Project IDs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Project + Field IDs
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.PROJECT_TOKEN }}
+          script: |
+            const query = `
+            query {
+              user(login: "Pelote2012") {
+                projectV2(number: 1) {
+                  id
+                  fields(first: 20) {
+                    nodes {
+                      ... on ProjectV2Field {
+                        id
+                        name
+                      }
+                      ... on ProjectV2SingleSelectField {
+                        id
+                        name
+                        options {
+                          id
+                          name
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }`;
+
+            const result = await github.graphql(query);
+            console.log(JSON.stringify(result, null, 2));
