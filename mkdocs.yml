@@ -1,0 +1,11 @@
+site_name: AdvancedDevSample
+site_description: Documentation technique du projet
+site_author: Pelote2012
+
+nav:
+  - Accueil: index.md
+
+docs_dir: docs
+
+theme:
+  name: material
