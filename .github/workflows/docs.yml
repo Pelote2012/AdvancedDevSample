@@ -4,12 +4,16 @@ on:
   push:
     branches: [ master ]
 
+permissions:
+  contents: write   # OBLIGATOIRE pour pousser gh-pages
+
 jobs:
   docs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v5
