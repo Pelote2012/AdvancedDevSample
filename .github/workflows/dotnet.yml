@@ -54,10 +54,11 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         shell: powershell
         run: |
-          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin `
-            /k:"Pelote2012_AdvancedDevSample" `
-            /o:"pelote2012" `
-            /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
+         ${{ runner.temp }}\scanner\dotnet-sonarscanner begin `
+           /k:"Pelote2012_AdvancedDevSample" `
+           /o:"pelote2012" `
+           /d:sonar.token="$env:SONAR_TOKEN" `
+           /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml
 
           dotnet build
 
